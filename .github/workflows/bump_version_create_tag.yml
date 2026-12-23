@@ -10,15 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - name: Bump version and push tag/create release point
         id: bump_version
-        uses: anothrNick/github-tag-action@1.17.2
+        uses: anothrNick/github-tag-action@31c05bec812d1a339edacdf9fbf5b068691a65b2 # 1.17.2
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           WITH_V: true
       - name: Repository dispatch tag created event
-        uses: peter-evans/repository-dispatch@v1
+        uses: peter-evans/repository-dispatch@ce5485de42c9b2622d2ed064be479e8ed65e76f4 # v1.1.3
         with:
           token: ${{ secrets.GH_TOKEN }}
           event-type: tag-created
